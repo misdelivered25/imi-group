@@ -1,62 +1,27 @@
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
-import { projects } from "@/data/site";
-import { ArrowLeft, ArrowRight, Check, Calendar, MessageCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import ContentImage from "@/components/content/ContentImage";
+import ProjectCard from "@/components/content/ProjectCard";
 import { CTALink } from "@/components/ui-bits/CTAButton";
-import CardGraphic from "@/components/ui-bits/CardGraphic";
+import { formatPublishedDate, getProjectImage, getProjectImageAlt, PROJECT_KIND_LABELS } from "@/lib/content";
+import { SITE_URL } from "@/components/layout/SiteLayout";
 
 export default function ProjectDetail() {
-  const { slug } = useParams();
-  const p = projects.find(x => x.slug === slug);
-  if (!p) return (
-    <section className="section"><div className="container-tight text-center">
-      <h1 className="font-display text-3xl">Project not found</h1>
-      <CTALink to="/projects" variant="outline" className="mt-6" iconLeft={<ArrowLeft className="h-4 w-4" />}>Back to projects</CTALink>
-    </div></section>
-  );
+  const { slug = "" } = useParams();
+  const { data: project, isPending, error } = useQuery({ queryKey: ["portfolio-project", slug], queryFn: async () => { const { data, error } = await supabase.from("projects").select("*").eq("slug", slug).eq("published", true).maybeSingle(); if (error) throw error; return data; } });
+  const { data: related = [] } = useQuery({ queryKey: ["related-projects", project?.division, project?.id], enabled: Boolean(project), queryFn: async () => { const { data, error } = await supabase.from("projects").select("*").eq("published", true).eq("division", project!.division).neq("id", project!.id).limit(3); if (error) throw error; return data; } });
+  if (isPending) return <section className="section"><div className="container mx-auto px-4" role="status">Loading project…</div></section>;
+  if (error || !project) return <section className="section"><div className="container-tight text-center"><h1 className="font-display text-3xl">Project not found</h1><p className="mt-4 text-muted-foreground">This project may be unpublished or the link may have changed.</p><CTALink to="/portfolio" variant="outline" className="mt-6" iconLeft={<ArrowLeft className="h-4 w-4" />}>Back to portfolio</CTALink></div></section>;
+  const canonical = `${SITE_URL}/portfolio/${project.slug}`;
   return (
-    <section className="section">
-      <div className="container-tight">
-        <Link to="/projects" className="text-sm text-gold inline-flex items-center gap-1 hover:underline"><ArrowLeft className="h-4 w-4" /> All projects</Link>
-        <div className="relative glass-gold rounded-3xl p-8 md:p-12 mt-6 overflow-hidden">
-          <CardGraphic variant="circuit" />
-          <div className="relative">
-            <div className="text-xs uppercase tracking-[0.3em] text-gold">{p.tag}</div>
-            <h1 className="mt-3 font-display text-4xl md:text-6xl">{p.title}</h1>
-            <p className="mt-5 text-muted-foreground md:text-lg max-w-3xl">{p.overview}</p>
-          </div>
-        </div>
-
-        <div className="mt-8 grid md:grid-cols-2 gap-6">
-          {[
-            { t: "Problem", d: p.problem },
-            { t: "Solution", d: p.solution },
-            { t: "Target users", d: p.users },
-            { t: "Future potential", d: p.future },
-          ].map(b => (
-            <div key={b.t} className="glass rounded-2xl p-7 relative overflow-hidden">
-              <CardGraphic variant="grid" />
-              <div className="relative">
-                <h3 className="text-xs uppercase tracking-wider text-gold">{b.t}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{b.d}</p>
-              </div>
-            </div>
-          ))}
-          <div className="glass-gold rounded-2xl p-7 md:col-span-2 relative overflow-hidden">
-            <CardGraphic variant="nodes" />
-            <div className="relative">
-              <h3 className="text-xs uppercase tracking-wider text-gold">Features</h3>
-              <ul className="mt-3 grid sm:grid-cols-2 gap-2 text-sm">
-                {p.features.map(f => <li key={f} className="flex gap-2"><Check className="h-4 w-4 text-gold shrink-0 mt-0.5" />{f}</li>)}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-3 justify-center">
-          <CTALink to={`/book?service=${encodeURIComponent(p.title)}`} variant="primary" iconLeft={<Calendar className="h-4 w-4" />} iconRight={<ArrowRight className="h-4 w-4" />}>Discuss a similar project</CTALink>
-          <CTALink href="https://wa.me/263785693657" target="_blank" variant="whatsapp" iconLeft={<MessageCircle className="h-4 w-4" />}>Chat on WhatsApp</CTALink>
-        </div>
-      </div>
-    </section>
+    <>
+      <Helmet><title>{project.name} | IMI Group Portfolio</title><meta name="description" content={project.summary || project.description || `${project.name} by IMI Group`} /><link rel="canonical" href={canonical} /><meta property="og:title" content={`${project.name} | IMI Group`} /><meta property="og:description" content={project.summary || project.description || "IMI Group project showcase"} /><meta property="og:url" content={canonical} /><script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "CreativeWork", name: project.name, description: project.summary || project.description, url: canonical, image: project.cover_image_url?.startsWith("http") ? project.cover_image_url : undefined, creator: { "@type": "Organization", name: project.division || "IMI Group" }, dateCreated: project.date_completed })}</script></Helmet>
+      <section className="section"><div className="container mx-auto px-4"><Link to="/portfolio" className="inline-flex items-center gap-2 text-sm text-gold"><ArrowLeft className="h-4 w-4" /> All portfolio work</Link><div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end"><div><div className="editorial-kicker">{project.project_type} · {PROJECT_KIND_LABELS[project.project_kind]}</div><h1 className="mt-5 font-editorial text-5xl md:text-7xl">{project.name}</h1></div><p className="text-lg text-muted-foreground">{project.summary || project.description}</p></div><div className="image-frame mt-12 aspect-[16/9] rounded-xl border border-border"><ContentImage src={getProjectImage(project)} alt={getProjectImageAlt(project)} loading="eager" className="h-full w-full object-contain" /></div></div></section>
+      <section className="pb-20"><div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[0.65fr_1.35fr]"><aside className="h-fit rounded-lg border border-border bg-card p-6"><h2 className="text-xs uppercase tracking-[0.2em] text-gold">Project details</h2><dl className="mt-5 space-y-4 text-sm"><div><dt className="text-muted-foreground">Division</dt><dd className="mt-1">{project.division || "IMI Group"}</dd></div>{project.client_name && <div><dt className="text-muted-foreground">Organisation</dt><dd className="mt-1">{project.client_name}</dd></div>}<div><dt className="text-muted-foreground">Status</dt><dd className="mt-1">{PROJECT_KIND_LABELS[project.project_kind]}</dd></div>{project.date_completed && <div><dt className="text-muted-foreground">Completed</dt><dd className="mt-1">{formatPublishedDate(project.date_completed)}</dd></div>}</dl>{project.external_url && <a href={project.external_url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-gold">Open complete gallery <ExternalLink className="h-4 w-4" /></a>}</aside><article><h2 className="font-display text-2xl">About this work</h2><p className="mt-5 whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{project.content || project.description}</p><div className="mt-8 border-l-2 border-gold pl-5 text-sm text-muted-foreground">IMI Design showcases graphic design and visual communication only. No physical printing, sublimation or merchandise production is implied.</div><CTALink to={`/contact?service=${encodeURIComponent(project.division || "General Enquiry")}`} variant="primary" className="mt-8" iconRight={<ArrowRight className="h-4 w-4" />}>Discuss a similar project</CTALink></article></div></section>
+      {related.length > 0 && <section className="section border-t border-border bg-card/30"><div className="container mx-auto px-4"><h2 className="font-display text-3xl">Related work</h2><div className="mt-8 grid gap-6 md:grid-cols-3">{related.map((item) => <ProjectCard key={item.id} project={item} />)}</div></div></section>}
+    </>
   );
 }

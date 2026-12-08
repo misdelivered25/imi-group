@@ -13,11 +13,11 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin/gallery
 Disallow: /upload
 Disallow: /media-library
 Disallow: /client-preview/
 Disallow: /auth
 Disallow: /booking-confirmation
+Disallow: /payments
 
-Sitemap: https://imi-group.lovable.app/sitemap.xml
+Sitemap: https://imigroupzim.com/sitemap.xml

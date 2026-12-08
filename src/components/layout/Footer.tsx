@@ -1,53 +1,51 @@
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Mail, MessageCircle, Instagram, Facebook, Globe } from "lucide-react";
 import imiLogo from "@/assets/imi-logo.png.asset.json";
 
+const footerLinks = [
+  { to: "/about", label: "About IMI Group" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/partnerships", label: "Our Partnerships" },
+  { to: "/insights", label: "IMI Insights" },
+  { to: "/pricing", label: "Services & Pricing" },
+  { to: "/book", label: "Book a Consultation" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-border/60 bg-card/40 backdrop-blur">
-      <div className="container mx-auto px-4 py-16 grid md:grid-cols-4 gap-10">
+    <footer className="mt-24 border-t border-border bg-background">
+      <div className="container mx-auto grid gap-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img src={imiLogo.url} alt="IMI Group logo" className="h-12 w-12 object-contain" />
-            <div className="font-display text-xl font-bold">IMI <span className="text-gradient-gold">Technologies</span></div>
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">Inquire. Motivate. Inspire.</p>
-          <p className="mt-4 text-sm text-muted-foreground">Premium African technology company building websites, apps, AI, branding and media.</p>
-
+            <span className="font-display text-xl font-semibold">IMI <span className="text-gold">Group</span></span>
+          </Link>
+          <p className="mt-5 text-sm text-muted-foreground">Technology, Media & Business Solutions Group.</p>
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">A founder-led Zimbabwean group bringing digital products, creative media and graphic design together.</p>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-gold uppercase tracking-wider">Quick Links</h4>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {["About","Services","Portfolio","Projects","Pricing","Insights","Contact"].map(l=>(
-              <li key={l}><Link to={`/${l.toLowerCase()}`} className="hover:text-gold transition-smooth">{l}</Link></li>
-            ))}
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Our Divisions</h2>
+          <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+            <li><Link to="/divisions/technologies" className="hover:text-foreground">IMI Technologies</Link></li>
+            <li><Link to="/divisions/media" className="hover:text-foreground">IMI Media</Link></li>
+            <li><Link to="/divisions/design" className="hover:text-foreground">IMI Design</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-gold uppercase tracking-wider">Contact</h4>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-gold" /> WhatsApp: 078 569 3657</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-gold" /> HGCPrivateLimited@gmail.com</li>
-            <li className="flex items-center gap-2"><Globe className="h-4 w-4 text-gold" /> www.imitechnologies.co.zw</li>
-            <li className="flex items-center gap-3 pt-2">
-              <a href="https://instagram.com" aria-label="Instagram" className="hover:text-gold"><Instagram className="h-5 w-5" /></a>
-              <a href="https://facebook.com" aria-label="Facebook" className="hover:text-gold"><Facebook className="h-5 w-5" /></a>
-            </li>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Company</h2>
+          <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+            {footerLinks.map((link) => <li key={link.to}><Link to={link.to} className="hover:text-foreground">{link.label}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-gold uppercase tracking-wider">Newsletter</h4>
-          <p className="mt-4 text-sm text-muted-foreground">Insights on AI, branding & growth in Africa.</p>
-          <form onSubmit={(e)=>{e.preventDefault();}} className="mt-4 flex">
-            <input type="email" required placeholder="you@email.com" className="flex-1 bg-input/60 border border-border rounded-l-md px-3 py-2 text-sm outline-none focus:border-gold" />
-            <button className="rounded-r-md px-4 bg-gradient-to-r from-primary to-primary-glow text-primary-foreground text-sm font-medium">Join</button>
-          </form>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Start a conversation</h2>
+          <p className="mt-5 text-sm text-muted-foreground">Use our secure enquiry form for projects, partnerships and general business.</p>
+          <Link to="/contact" className="mt-5 inline-flex items-center gap-2 text-sm text-foreground hover:text-gold">Contact IMI Group <ArrowUpRight className="h-4 w-4" /></Link>
+          <a href="https://wa.me/message/VJEAZTDJ3XBBG1" target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><MessageCircle className="h-4 w-4 text-gold" /> WhatsApp +263 78 569 3657</a>
+          <p className="mt-5 text-sm text-muted-foreground">imigroupzim.com · Zimbabwe</p>
         </div>
       </div>
-      <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} IMI Group. Built in Africa for the world.
-      </div>
+      <div className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} IMI Group. Inquire. Motivate. Inspire.</div>
     </footer>
   );
 }

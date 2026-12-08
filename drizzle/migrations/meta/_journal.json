@@ -29,6 +29,27 @@
       "when": 1795530408019,
       "tag": "0003_restrict_comments_and_gallery_files",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796736433659,
+      "tag": "0004_corporate_content_and_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796736544679,
+      "tag": "0005_portfolio_media_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796736844999,
+      "tag": "0006_enquiry_inbox_routing",
+      "breakpoints": true
     }
   ]
 }

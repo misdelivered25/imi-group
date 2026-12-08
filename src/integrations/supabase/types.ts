@@ -19,6 +19,7 @@ export type Database = {
           active: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           user_id: string
@@ -39,6 +40,7 @@ export type Database = {
           sort_order: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           cover_image_url?: string | null
           created_at?: string
@@ -76,6 +78,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -106,6 +109,7 @@ export type Database = {
           gallery_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           client_email?: string | null
@@ -146,6 +150,7 @@ export type Database = {
           media_item_id: string | null
           user_name: string | null
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -187,6 +192,7 @@ export type Database = {
           status: string
           tier: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -221,6 +227,80 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_enquiries: {
+        Row: {
+          consent: boolean
+          created_at: string
+          delivery_status: string
+          email: string
+          full_name: string
+          id: string
+          idempotency_key: string
+          message: string
+          organisation: string | null
+          phone: string | null
+          recipient_email: string | null
+          service: string
+          status: string
+          subject: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent?: boolean
+          created_at?: string
+          delivery_status?: string
+          email: string
+          full_name: string
+          id?: string
+          idempotency_key: string
+          message: string
+          organisation?: string | null
+          phone?: string | null
+          recipient_email?: string | null
+          service: string
+          status?: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          delivery_status?: string
+          email?: string
+          full_name?: string
+          id?: string
+          idempotency_key?: string
+          message?: string
+          organisation?: string | null
+          phone?: string | null
+          recipient_email?: string | null
+          service?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      contact_submission_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string
+        }
+        Relationships: []
+      }
       downloads: {
         Row: {
           downloaded_at: string
@@ -228,6 +308,7 @@ export type Database = {
           media_item_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           downloaded_at?: string
           id?: string
@@ -266,6 +347,7 @@ export type Database = {
           updated_at: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           cover_image_url?: string | null
@@ -313,24 +395,89 @@ export type Database = {
           },
         ]
       }
+      insights_articles: {
+        Row: {
+          author_name: string
+          body: string
+          category: string
+          created_at: string
+          created_by: string | null
+          excerpt: string
+          featured: boolean
+          featured_image_alt: string | null
+          featured_image_url: string | null
+          id: string
+          published_at: string | null
+          related_slugs: string[]
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string
+          body?: string
+          category: string
+          created_at?: string
+          created_by?: string | null
+          excerpt?: string
+          featured?: boolean
+          featured_image_alt?: string | null
+          featured_image_url?: string | null
+          id?: string
+          published_at?: string | null
+          related_slugs?: string[]
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          excerpt?: string
+          featured?: boolean
+          featured_image_alt?: string | null
+          featured_image_url?: string | null
+          id?: string
+          published_at?: string | null
+          related_slugs?: string[]
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       invoice_businesses: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name: string
           user_id?: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           user_id?: string
@@ -340,21 +487,22 @@ export type Database = {
       invoice_customers: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name: string
           user_id?: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           user_id?: string
@@ -367,6 +515,7 @@ export type Database = {
           prefix: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           last_value?: number
           prefix: string
@@ -385,7 +534,7 @@ export type Database = {
           created_at: string
           currency: string
           customer_name: string
-          data: Json
+          data: NonNullable<Json>
           due_date: string | null
           id: string
           issue_date: string
@@ -396,12 +545,13 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           created_at?: string
           currency?: string
           customer_name?: string
-          data?: Json
+          data?: NonNullable<Json>
           due_date?: string | null
           id?: string
           issue_date?: string
@@ -417,7 +567,7 @@ export type Database = {
           created_at?: string
           currency?: string
           customer_name?: string
-          data?: Json
+          data?: NonNullable<Json>
           due_date?: string | null
           id?: string
           issue_date?: string
@@ -448,6 +598,7 @@ export type Database = {
           title: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           album_id?: string | null
           caption?: string | null
@@ -513,6 +664,61 @@ export type Database = {
           },
         ]
       }
+      partnerships: {
+        Row: {
+          activity: string | null
+          category: string | null
+          created_at: string
+          description: string | null
+          external_url: string | null
+          featured: boolean
+          id: string
+          image_url: string | null
+          logo_url: string | null
+          name: string
+          partnership_year: number | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity?: string | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          logo_url?: string | null
+          name: string
+          partnership_year?: number | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          activity?: string | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          logo_url?: string | null
+          name?: string
+          partnership_year?: number | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -521,6 +727,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -540,39 +747,89 @@ export type Database = {
       projects: {
         Row: {
           client_name: string | null
+          content: string | null
           cover_image_url: string | null
           created_at: string
           date_completed: string | null
           description: string | null
+          division: string | null
+          external_url: string | null
+          featured: boolean
           id: string
+          image_alt: string | null
           name: string
+          project_kind: string
           project_type: string | null
+          published: boolean
           slug: string
+          sort_order: number
           status: string | null
+          summary: string | null
+          updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_name?: string | null
+          content?: string | null
           cover_image_url?: string | null
           created_at?: string
           date_completed?: string | null
           description?: string | null
+          division?: string | null
+          external_url?: string | null
+          featured?: boolean
           id?: string
+          image_alt?: string | null
           name: string
+          project_kind?: string
           project_type?: string | null
+          published?: boolean
           slug: string
+          sort_order?: number
           status?: string | null
+          summary?: string | null
+          updated_at?: string
         }
         Update: {
           client_name?: string | null
+          content?: string | null
           cover_image_url?: string | null
           created_at?: string
           date_completed?: string | null
           description?: string | null
+          division?: string | null
+          external_url?: string | null
+          featured?: boolean
           id?: string
+          image_alt?: string | null
           name?: string
+          project_kind?: string
           project_type?: string | null
+          published?: boolean
           slug?: string
+          sort_order?: number
           status?: string | null
+          summary?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_content: {
+        Row: {
+          data: NonNullable<Json>
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          key?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -583,6 +840,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

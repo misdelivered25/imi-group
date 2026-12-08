@@ -1,56 +1,57 @@
 .imi-reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
+.imi-reveal-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
-.imi-reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+@keyframes imi-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.imi-marquee-track { display: flex; width: max-content; animation: imi-marquee 28s linear infinite; }
+.imi-marquee:hover .imi-marquee-track { animation-play-state: paused; }
+@keyframes imi-pan { 0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); } 50% { transform: scale(1.07) translate3d(-1%, -1%, 0); } }
+.imi-image-pan { animation: imi-pan 16s ease-in-out infinite; will-change: transform; }
+
+.corporate-hero { position: relative; isolation: isolate; min-height: min(860px, calc(100svh - 80px)); display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid hsl(var(--border) / .65); }
+.corporate-hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: radial-gradient(circle at 74% 44%, hsl(var(--primary) / .13), transparent 34%), linear-gradient(115deg, hsl(var(--background)) 20%, hsl(225 8% 10%) 75%); }
+.corporate-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, hsl(var(--background) / .98) 0%, hsl(var(--background) / .84) 42%, transparent 75%); }
+.planet-visual { position: absolute; z-index: -2; width: min(66vw, 920px); right: -8vw; top: 50%; transform: translateY(-50%); opacity: .92; mix-blend-mode: screen; animation: planet-drift 24s ease-in-out infinite; }
+.orbit-system { position: absolute; z-index: -1; width: min(78vw, 1080px); right: -15vw; top: 50%; transform: translateY(-50%) rotate(-12deg); opacity: .42; pointer-events: none; }
+.orbit-system ellipse { fill: none; stroke: hsl(var(--primary-glow) / .38); stroke-width: .7; stroke-dasharray: 3 8; animation: orbit-dash 30s linear infinite; }
+.orbit-system ellipse:last-child { stroke: hsl(var(--gold) / .25); animation-direction: reverse; }
+.hero-particle { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: hsl(var(--foreground) / .65); left: var(--particle-x); top: var(--particle-y); animation: particle-pulse var(--particle-duration, 6s) ease-in-out infinite; animation-delay: var(--particle-delay, 0s); }
+.technical-rule { position: relative; height: 1px; overflow: hidden; background: hsl(var(--border) / .65); }
+.technical-rule::after { content: ""; position: absolute; inset: 0; width: 18%; background: linear-gradient(90deg, transparent, hsl(var(--primary-glow) / .8), transparent); animation: technical-scan 9s linear infinite; }
+.editorial-kicker { display: flex; align-items: center; gap: 12px; color: hsl(var(--gold)); font-size: 11px; text-transform: uppercase; letter-spacing: .24em; }
+.editorial-kicker::before { content: ""; width: 34px; height: 1px; background: hsl(var(--gold)); }
+.content-card { border: 1px solid hsl(var(--border) / .75); background: hsl(var(--card) / .72); transition: border-color 250ms ease, transform 250ms ease, background 250ms ease; }
+.content-card:hover { border-color: hsl(var(--primary-glow) / .55); background: hsl(var(--card)); transform: translateY(-3px); }
+.content-card:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+.image-frame { position: relative; overflow: hidden; background: hsl(var(--muted)); }
+.image-frame img { transition: transform 600ms cubic-bezier(.22,1,.36,1); }
+.group:hover .image-frame img { transform: scale(1.025); }
+.article-body { color: hsl(var(--foreground) / .88); font-size: 1.075rem; }
+.article-body p { margin-top: 1.5rem; max-width: 70ch; }
+.article-body p:first-child { margin-top: 0; font-size: 1.2rem; color: hsl(var(--foreground)); }
+
+@keyframes planet-drift { 0%,100% { transform: translateY(-50%) scale(1) rotate(0deg); } 50% { transform: translateY(-51%) scale(1.018) rotate(.7deg); } }
+@keyframes orbit-dash { to { stroke-dashoffset: -220; } }
+@keyframes particle-pulse { 0%,100% { opacity: .18; transform: translateY(0); } 50% { opacity: .85; transform: translateY(-8px); } }
+@keyframes technical-scan { from { transform: translateX(-100%); } to { transform: translateX(650%); } }
+
+@media (max-width: 1023px) {
+  .corporate-hero { min-height: auto; padding-top: 64px; padding-bottom: 64px; }
+  .planet-visual { width: 820px; right: -430px; opacity: .48; }
+  .orbit-system { width: 900px; right: -490px; opacity: .24; }
+  .corporate-hero::after { background: hsl(var(--background) / .55); }
 }
-
-@keyframes imi-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@media (max-width: 639px) {
+  .planet-visual { width: 660px; right: -390px; top: 40%; opacity: .4; }
+  .corporate-hero::after { background: linear-gradient(90deg, hsl(var(--background) / .94), hsl(var(--background) / .66)); }
+  .hero-particle:nth-of-type(n+9) { display: none; }
 }
-
-.imi-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: imi-marquee 28s linear infinite;
-}
-
-.imi-marquee:hover .imi-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes imi-pan {
-  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
-  50% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
-}
-
-.imi-image-pan {
-  animation: imi-pan 14s ease-in-out infinite;
-  will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .imi-reveal,
-  .imi-reveal-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .imi-marquee-track,
-  .imi-image-pan {
-    animation: none;
-  }
-
-  html {
-    scroll-behavior: auto !important;
-  }
+  .imi-reveal, .imi-reveal-visible { opacity: 1; transform: none; transition: none; }
+  .imi-marquee-track, .imi-image-pan, .planet-visual, .orbit-system ellipse, .hero-particle, .technical-rule::after { animation: none; }
+  html { scroll-behavior: auto !important; }
 }

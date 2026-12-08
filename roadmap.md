@@ -12,7 +12,11 @@
 - [x] Add the supplied Individual Design Services and prices to the Pricing page.
 - [ ] Verify public navigation, imagery, pricing, and mobile presentation.
 
-## Corporate redesign — awaiting plan approval
-- [ ] Complete the five-phase corporate redesign without removing approved functionality or existing data.
+## Corporate redesign — approved
+- [ ] Phase 1: establish the corporate design system and protect the administration area.
+- [ ] Phase 2: rebuild the homepage, About, navigation, and three division pages.
+- [ ] Phase 3: build the native portfolio, Partnerships, Insights, and content administration.
+- [ ] Phase 4: build secure contact enquiries and tracking; email waits for Workspace and sender-domain setup.
+- [ ] Phase 5: migrate SEO to imigroupzim.com and verify desktop, mobile, security, and key workflows.
 - [ ] Add verified partners: CUT CEOs, Zimbabwe Youth and Varsity CEOs, DMC, and Moneyfest Enterprises; collect approved logos, descriptions, projects, and years.
 - [ ] Prepare Google Workspace email routing and the proposed mailboxes; Workspace is not active yet.

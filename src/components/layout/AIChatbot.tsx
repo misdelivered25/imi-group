@@ -11,7 +11,7 @@ export default function AIChatbot() {
   const send = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
-    setMessages((m) => [...m, { from: "user", text: input }, { from: "bot", text: "Thanks! Our team will follow up shortly. You can also book a consultation directly." }]);
+    setMessages((m) => [...m, { from: "user", text: input }, { from: "bot", text: "For a tailored recommendation, use the AI Project Advisor on the Pricing page or send the team an enquiry through Contact Us." }]);
     setInput("");
   };
 
@@ -20,12 +20,12 @@ export default function AIChatbot() {
       <button
         onClick={() => setOpen(!open)}
         aria-label="AI Assistant"
-        className="fixed bottom-6 left-6 z-50 h-14 w-14 rounded-full bg-gradient-to-br from-primary to-primary-glow grid place-items-center glow-blue hover:scale-110 transition-smooth"
+        className="fixed bottom-4 left-4 z-50 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-elegant transition-smooth hover:scale-105 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
       >
-        {open ? <X className="h-6 w-6 text-white" /> : <Bot className="h-7 w-7 text-white" />}
+        {open ? <X className="h-6 w-6" /> : <Bot className="h-7 w-7" />}
       </button>
       {open && (
-        <div className="fixed bottom-24 left-6 z-50 w-[340px] max-w-[calc(100vw-3rem)] glass-gold rounded-2xl overflow-hidden animate-fade-up shadow-2xl">
+        <div className="fixed bottom-20 left-4 z-50 w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-popover shadow-elegant animate-fade-up sm:bottom-24 sm:left-6">
           <div className="p-4 border-b border-border/60 flex items-center gap-2 bg-gradient-to-r from-primary/20 to-transparent">
             <Sparkles className="h-4 w-4 text-gold" />
             <div>
