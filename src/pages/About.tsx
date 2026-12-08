@@ -52,7 +52,7 @@ export default function About() {
               { icon: Target, title: "Our Mission", text: "To equip businesses and organisations with useful digital tools, purposeful media and distinctive design that support real growth and clearer communication." },
               { icon: Compass, title: "Our Vision", text: "To be a trusted Zimbabwean technology, media and business solutions group recognised for professional execution and relevant innovation." },
               { icon: Building2, title: "Our Values", text: "Excellence. Integrity. Curiosity. Ownership. Clear communication. Respect for every client’s purpose, audience and resources." },
-            ].map((item, index) => <ScrollReveal key={item.title} delayMs={index * 60}><article className="h-full border-t-2 border-gold bg-background p-7"><item.icon className="h-6 w-6 text-gold" /><h2 className="mt-5 font-display text-2xl">{item.title}</h2><p className="mt-4 text-sm text-muted-foreground">{item.text}</p></article></ScrollReveal>)}
+            ].map((item, index) => <ScrollReveal key={item.title} delayMs={index * 60}><article className="content-card h-full border-t-2 border-gold bg-background p-7"><item.icon className="h-6 w-6 text-gold" /><h2 className="mt-5 font-display text-2xl">{item.title}</h2><p className="mt-4 text-sm text-muted-foreground">{item.text}</p></article></ScrollReveal>)}
           </div>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section"><div className="container mx-auto px-4 text-center"><div className="editorial-kicker justify-center">Talk to IMI Group</div><h2 className="mx-auto mt-5 max-w-3xl font-display text-3xl md:text-5xl">Build the next chapter with a group designed to work across disciplines.</h2><CTALink to="/contact" variant="primary" size="lg" className="mt-8" iconRight={<ArrowRight className="h-4 w-4" />}>Contact IMI Group</CTALink></div></section>
+      <section className="section"><div className="container mx-auto px-4 text-center"><ScrollReveal variant="scale"><div className="editorial-kicker justify-center">Talk to IMI Group</div><h2 className="mx-auto mt-5 max-w-3xl font-display text-3xl md:text-5xl">Build the next chapter with a group designed to work across disciplines.</h2><CTALink to="/contact" variant="primary" size="lg" className="mt-8" iconRight={<ArrowRight className="h-4 w-4" />}>Contact IMI Group</CTALink></ScrollReveal></div></section>
     </>
   );
 }

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import useReducedMotion from "@/hooks/useReducedMotion";
 
 export default function CountUp({ end, suffix = "" }: { end: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const reducedMotion = useReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
       setValue(end);
       return;
     }
@@ -16,7 +18,7 @@ export default function CountUp({ end, suffix = "" }: { end: number; suffix?: st
       if (!entry.isIntersecting) return;
       const started = performance.now();
       const tick = (now: number) => {
-        const progress = Math.min((now - started) / 900, 1);
+        const progress = Math.min((now - started) / 1100, 1);
         setValue(Math.round(end * (1 - Math.pow(1 - progress, 3))));
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
@@ -25,7 +27,7 @@ export default function CountUp({ end, suffix = "" }: { end: number; suffix?: st
     }, { threshold: 0.4 });
     observer.observe(node);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [end]);
+  }, [end, reducedMotion]);
 
   return <span ref={ref}>{value}{suffix}</span>;
 }

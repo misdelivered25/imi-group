@@ -3,7 +3,8 @@
 - [x] Add PDF-template invoice editor, live preview, PDF export, saved history, customers, and business profiles.
 - [x] Add secure administrator user management while preserving existing roles.
 - [x] Apply the supplied corporate colour palette and preserve the signed-in invoice workspace.
-- [ ] Enable invoice and enquiry email delivery — blocked by Google Workspace mailboxes and verified sender-domain setup.
+- [ ] Enable invoice and enquiry email delivery, owner notifications, and client acknowledgements — blocked by verified sender-domain setup; Google Workspace mailboxes are not active.
+- [ ] Add polished corporate motion, interactive depth, and page transitions with reduced-motion and mobile safeguards.
 
 - [x] Set Growth and Premium prices to the approved amounts, preserving Starter billing units and design prices.
 - [x] Update the supplied service starting prices and add relevant Pricing card pictures.

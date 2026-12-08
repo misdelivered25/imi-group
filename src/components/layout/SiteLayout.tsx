@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 import AIChatbot from "./AIChatbot";
+import ScrollProgress from "@/components/visual/ScrollProgress";
 
 export const SITE_URL = "https://imigroupzim.com";
 const seoMap: Record<string, { title: string; description: string }> = {
@@ -42,8 +43,9 @@ export default function SiteLayout() {
         <meta property="og:type" content={pathname.startsWith("/insights/") ? "article" : "website"} />
         {noIndex && <meta name="robots" content="noindex,nofollow" />}
       </Helmet>
+      <ScrollProgress />
       <Navbar />
-      <main className="min-h-[70vh] animate-fade-in"><Outlet /></main>
+      <main className="min-h-[70vh]"><div key={pathname} className="page-transition"><Outlet /></div></main>
       <Footer />
       <WhatsAppButton />
       <AIChatbot />

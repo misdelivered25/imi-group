@@ -22,12 +22,12 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
-  const navClass = ({ isActive }: { isActive: boolean }) => cn("rounded-md px-3 py-2 text-sm transition-smooth", isActive ? "text-gold" : "text-muted-foreground hover:text-foreground");
+  const navClass = ({ isActive }: { isActive: boolean }) => cn("nav-link rounded-md px-3 py-2 text-sm transition-smooth", isActive ? "text-gold" : "text-muted-foreground hover:text-foreground");
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 supports-[backdrop-filter]:backdrop-blur-xl">
       <div className="container mx-auto flex h-[72px] items-center justify-between px-4 md:h-20">
-        <Link to="/" className="flex items-center gap-3" aria-label="IMI Group home">
+        <Link to="/" className="nav-logo flex items-center gap-3" aria-label="IMI Group home">
           <img src={imiLogo.url} alt="IMI Group logo" className="h-10 w-10 object-contain md:h-11 md:w-11" />
           <div className="leading-tight">
             <div className="font-display text-base font-semibold tracking-tight md:text-lg">IMI <span className="text-gold">Group</span></div>
@@ -67,7 +67,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background xl:hidden">
+        <div className="mobile-menu border-t border-border bg-background xl:hidden">
           <nav className="container mx-auto flex flex-col px-4 py-4" aria-label="Mobile navigation">
             <NavLink to="/" end className={navClass}>Home</NavLink>
             <NavLink to="/about" className={navClass}>About Us</NavLink>
