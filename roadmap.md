@@ -11,3 +11,8 @@
 - [ ] Add relevant imagery to public-facing content cards.
 - [x] Add the supplied Individual Design Services and prices to the Pricing page.
 - [ ] Verify public navigation, imagery, pricing, and mobile presentation.
+
+## Corporate redesign — awaiting plan approval
+- [ ] Complete the five-phase corporate redesign without removing approved functionality or existing data.
+- [ ] Add verified partners: CUT CEOs, Zimbabwe Youth and Varsity CEOs, DMC, and Moneyfest Enterprises; collect approved logos, descriptions, projects, and years.
+- [ ] Prepare Google Workspace email routing and the proposed mailboxes; Workspace is not active yet.
