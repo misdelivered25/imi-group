@@ -11,7 +11,7 @@ export default function Pricing() {
     <ProjectAdvisor />
     <section className="section">
       <div className="container mx-auto px-4">
-        <SectionHeader eyebrow="Pricing" title={<>Transparent <span className="text-gradient-gold">packages</span>.</>} subtitle="Choose a starting point. Every package is customizable." />
+        <SectionHeader headingLevel="h1" eyebrow="Pricing" title={<>Transparent <span className="text-gradient-gold">packages</span>.</>} subtitle="Choose a starting point. Every package is customizable." />
         <div className="mt-14 space-y-14">
           {Object.entries(packages).map(([service, tiers]) => (
             <div key={service}>

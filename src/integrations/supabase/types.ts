@@ -817,17 +817,20 @@ export type Database = {
       site_content: {
         Row: {
           data: NonNullable<Json>
+          is_public: boolean
           key: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           data?: NonNullable<Json>
+          is_public?: boolean
           key: string
           updated_at?: string
         }
         Update: {
           data?: NonNullable<Json>
+          is_public?: boolean
           key?: string
           updated_at?: string
         }

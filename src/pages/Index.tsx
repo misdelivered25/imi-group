@@ -11,7 +11,7 @@ import { divisionProfiles, PIXIESET_PORTFOLIO } from "@/data/divisions";
 import { getProjectImage, getProjectImageAlt, formatPublishedDate, PROJECT_KIND_LABELS } from "@/lib/content";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { services } from "@/data/site";
-import moonAsset from "@/assets/imi-corporate-moon.png.asset.json";
+import moonAsset from "@/assets/imi-corporate-moon.webp.asset.json";
 import miguelPhoto from "@/assets/miguel-hore.png.asset.json";
 
 const particles = [

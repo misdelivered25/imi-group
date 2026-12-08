@@ -1,10 +1,11 @@
 import { ReactNode } from "react";
 
-export function SectionHeader({ eyebrow, title, subtitle, center = true }: { eyebrow?: string; title: ReactNode; subtitle?: string; center?: boolean }) {
+export function SectionHeader({ eyebrow, title, subtitle, center = true, headingLevel = "h2" }: { eyebrow?: string; title: ReactNode; subtitle?: string; center?: boolean; headingLevel?: "h1" | "h2" }) {
+  const Heading = headingLevel;
   return (
     <div className={center ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}>
       {eyebrow && <div className="text-xs uppercase tracking-[0.3em] text-gold mb-3">{eyebrow}</div>}
-      <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">{title}</h2>
+      <Heading className="font-display text-3xl md:text-5xl font-bold leading-tight">{title}</Heading>
       {subtitle && <p className="mt-4 text-muted-foreground md:text-lg">{subtitle}</p>}
     </div>
   );

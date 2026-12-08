@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import SiteLayout from "@/components/layout/SiteLayout";
+import RequireStaff from "@/components/layout/RequireStaff";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Divisions from "./pages/Divisions";
@@ -65,8 +66,8 @@ export default function App() {
       <Route path="/admin" element={<Admin />} /><Route path="/admin/portfolio" element={<PortfolioManager />} />
       <Route path="/admin/partnerships" element={<PartnershipsManager />} /><Route path="/admin/insights" element={<InsightsManager />} />
       <Route path="/admin/enquiries" element={<Enquiries />} /><Route path="/admin/content" element={<SiteSettings />} />
-      <Route path="/payments" element={<Payments />} /><Route path="/albums" element={<Albums />} /><Route path="/categories" element={<Categories />} />
-      <Route path="/media-library" element={<MediaLibrary />} /><Route path="/upload" element={<Upload />} /><Route path="/admin/gallery" element={<AdminGallery />} />
+      <Route path="/payments" element={<Payments />} /><Route path="/albums" element={<RequireStaff><Albums /></RequireStaff>} /><Route path="/categories" element={<RequireStaff><Categories /></RequireStaff>} />
+      <Route path="/media-library" element={<RequireStaff><MediaLibrary /></RequireStaff>} /><Route path="/upload" element={<RequireStaff><Upload /></RequireStaff>} /><Route path="/admin/gallery" element={<RequireStaff><AdminGallery /></RequireStaff>} />
       <Route path="/admin/invoices" element={<Invoices />} /><Route path="/admin/invoices/new" element={<InvoiceEditor />} /><Route path="/admin/invoices/:id" element={<InvoiceEditor />} />
       <Route path="/admin/customers" element={<Contacts kind="invoice_customers" />} /><Route path="/admin/businesses" element={<Contacts kind="invoice_businesses" />} />
       <Route path="/admin/users" element={<Users />} /><Route path="/client-preview/:token" element={<ClientPreview />} /><Route path="/auth" element={<Auth />} />
