@@ -6,3 +6,4 @@
 - User administration uses a JWT-validated, role-checked Cloud function and existing user_roles; deactivation is enforced by account access and auth bans.
 - Corporate publishing reuses projects and adds partnerships, insights_articles, and explicitly public site_content; public image uploads stay in private portfolio-media storage and are served only through published-content or staff checks.
 - Share motion preferences through useReducedMotion and isolate visual effects in reusable visual components; this keeps reduced-motion changes consistent and pointer effects out of business logic.
+- Use Lovable-managed email and its scaffolded auth handler; do not create email queues or cron infrastructure because this project's sending is platform-managed.
