@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Measure database and running-credit usage, fix confirmed query inefficiencies, and verify unchanged workflows.
+
 - [x] Add PDF-template invoice editor, live preview, PDF export, saved history, customers, and business profiles.
 - [x] Add secure administrator user management while preserving existing roles.
 - [x] Apply the supplied corporate colour palette and preserve the signed-in invoice workspace.

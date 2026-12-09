@@ -40,13 +40,14 @@ import PartnershipsManager from "./pages/workspace/PartnershipsManager";
 import InsightsManager from "./pages/workspace/InsightsManager";
 import Enquiries from "./pages/workspace/Enquiries";
 import SiteSettings from "./pages/workspace/SiteSettings";
+import { AuthProvider } from "@/hooks/AuthProvider";
 
 const queryClient = new QueryClient();
 function LegacyProjectRedirect() { const { slug } = useParams(); return <Navigate to={`/portfolio/${slug || ""}`} replace />; }
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}><TooltipProvider><Toaster /><Sonner /><BrowserRouter><Routes><Route element={<SiteLayout />}>
+    <QueryClientProvider client={queryClient}><TooltipProvider><Toaster /><Sonner /><BrowserRouter><AuthProvider><Routes><Route element={<SiteLayout />}>
       <Route path="/" element={<Index />} /><Route path="/index" element={<Navigate to="/" replace />} />
       <Route path="/about" element={<About />} />
       <Route path="/divisions" element={<Divisions />} />
@@ -72,6 +73,6 @@ export default function App() {
       <Route path="/admin/customers" element={<Contacts kind="invoice_customers" />} /><Route path="/admin/businesses" element={<Contacts kind="invoice_businesses" />} />
       <Route path="/admin/users" element={<Users />} /><Route path="/client-preview/:token" element={<ClientPreview />} /><Route path="/auth" element={<Auth />} />
       <Route path="*" element={<NotFound />} />
-    </Route></Routes></BrowserRouter></TooltipProvider></QueryClientProvider>
+    </Route></Routes></AuthProvider></BrowserRouter></TooltipProvider></QueryClientProvider>
   );
 }

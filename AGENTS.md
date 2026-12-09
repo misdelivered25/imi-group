@@ -7,3 +7,4 @@
 - Corporate publishing reuses projects and adds partnerships, insights_articles, and explicitly public site_content; public image uploads stay in private portfolio-media storage and are served only through published-content or staff checks.
 - Share motion preferences through useReducedMotion and isolate visual effects in reusable visual components; this keeps reduced-motion changes consistent and pointer effects out of business logic.
 - Use Lovable-managed email and its scaffolded auth handler; do not create email queues or cron infrastructure because this project's sending is platform-managed.
+- Share session and role reads through AuthProvider, refreshing roles once per navigation or token change; this deduplicates consumers without weakening server-side permission checks or extending role freshness.
