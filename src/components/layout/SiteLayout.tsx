@@ -29,7 +29,7 @@ export default function SiteLayout() {
   const seo = seoMap[pathname] ?? (pathname.startsWith("/portfolio/") ? { title: "Project Showcase | IMI Group", description: "A selected IMI Group project showcase." } : pathname.startsWith("/insights/") ? { title: "IMI Insights Article | IMI Group", description: "An article from IMI Group." } : { title: "IMI Group Zimbabwe", description: "Technology, Media & Business Solutions Group." });
   const canonical = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
   const noIndex = privatePrefixes.some((prefix) => pathname.startsWith(prefix));
-  useEffect(() => window.scrollTo({ top: 0, behavior: "auto" }), [pathname]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [pathname]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">

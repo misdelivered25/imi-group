@@ -21,7 +21,7 @@ const mainLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => { setOpen(false); }, [pathname]);
   const navClass = ({ isActive }: { isActive: boolean }) => cn("nav-link rounded-md px-3 py-2 text-sm transition-smooth", isActive ? "text-gold" : "text-muted-foreground hover:text-foreground");
 
   return (

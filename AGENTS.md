@@ -5,3 +5,4 @@
 - Use a shared invoice document model and jsPDF text/table rendering for A4 exports; never rasterize invoice pages.
 - User administration uses a JWT-validated, role-checked Cloud function and existing user_roles; deactivation is enforced by account access and auth bans.
 - Corporate publishing reuses projects and adds partnerships, insights_articles, and explicitly public site_content; public image uploads stay in private portfolio-media storage and are served only through published-content or staff checks.
+- Share motion preferences through useReducedMotion and isolate visual effects in reusable visual components; this keeps reduced-motion changes consistent and pointer effects out of business logic.
