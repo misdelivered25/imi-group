@@ -26,3 +26,8 @@
 - [ ] Collect approved partner logos, collaboration descriptions, activities, years, images, and external links — waiting for supplied assets and details.
 - [ ] Publish genuine Insights articles — waiting for approved drafts, authors, dates, and imagery.
 - [ ] Activate Google Workspace and the proposed mailboxes — waiting for Workspace and DNS setup by the domain owner.
+
+## Partnerships, project showcase, and advanced motion extension
+- [x] Prepare the additive architecture, nine-project classification, case-study design, administration, motion system, and implementation plan.
+- [ ] Implement the reviewed extension — waiting for plan approval.
+- [ ] Match and publish the nine project artworks — waiting for matching uploads, publication permission, and missing factual metadata.
