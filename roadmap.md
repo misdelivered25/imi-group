@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Measure database and running-credit usage, fix confirmed query inefficiencies, and verify unchanged workflows.
+- [x] Measure database and running-credit usage, deduplicate sign-in reads, and verify unchanged workflows (19 → 3 role reads; 14 tests passed).
+- [ ] Resolve recurring platform-managed Realtime errors — blocked by the managed service referencing a missing internal relation; application code does not subscribe to it and reserved-schema changes are not permitted.
 
 - [x] Add PDF-template invoice editor, live preview, PDF export, saved history, customers, and business profiles.
 - [x] Add secure administrator user management while preserving existing roles.
