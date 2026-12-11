@@ -677,10 +677,15 @@ export type Database = {
           logo_url: string | null
           name: string
           partnership_year: number | null
+          publication_permission: boolean
+          relationship_type: string
           slug: string
           sort_order: number
           status: string
           updated_at: string
+          verified: boolean
+          verified_at: string | null
+          verified_by: string | null
         }
         ComputedFields: never
         Insert: {
@@ -695,10 +700,15 @@ export type Database = {
           logo_url?: string | null
           name: string
           partnership_year?: number | null
+          publication_permission?: boolean
+          relationship_type?: string
           slug: string
           sort_order?: number
           status?: string
           updated_at?: string
+          verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Update: {
           activity?: string | null
@@ -712,10 +722,15 @@ export type Database = {
           logo_url?: string | null
           name?: string
           partnership_year?: number | null
+          publication_permission?: boolean
+          relationship_type?: string
           slug?: string
           sort_order?: number
           status?: string
           updated_at?: string
+          verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Relationships: []
       }
@@ -744,8 +759,55 @@ export type Database = {
         }
         Relationships: []
       }
+      project_media: {
+        Row: {
+          alt_text: string
+          caption: string
+          created_at: string
+          file_url: string
+          id: string
+          media_type: string
+          project_id: string
+          publication_permission: boolean
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt_text?: string
+          caption?: string
+          created_at?: string
+          file_url: string
+          id?: string
+          media_type?: string
+          project_id: string
+          publication_permission?: boolean
+          sort_order?: number
+        }
+        Update: {
+          alt_text?: string
+          caption?: string
+          created_at?: string
+          file_url?: string
+          id?: string
+          media_type?: string
+          project_id?: string
+          publication_permission?: boolean
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_media_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       projects: {
         Row: {
+          archived: boolean
+          browse_category: string
           client_name: string | null
           content: string | null
           cover_image_url: string | null
@@ -758,17 +820,24 @@ export type Database = {
           id: string
           image_alt: string | null
           name: string
+          partnership_id: string | null
           project_kind: string
           project_type: string | null
+          project_year: number | null
+          publication_permission: boolean
           published: boolean
+          relationship_type: string
           slug: string
           sort_order: number
           status: string | null
           summary: string | null
           updated_at: string
+          work_delivered: string
         }
         ComputedFields: never
         Insert: {
+          archived?: boolean
+          browse_category?: string
           client_name?: string | null
           content?: string | null
           cover_image_url?: string | null
@@ -781,16 +850,23 @@ export type Database = {
           id?: string
           image_alt?: string | null
           name: string
+          partnership_id?: string | null
           project_kind?: string
           project_type?: string | null
+          project_year?: number | null
+          publication_permission?: boolean
           published?: boolean
+          relationship_type?: string
           slug: string
           sort_order?: number
           status?: string | null
           summary?: string | null
           updated_at?: string
+          work_delivered?: string
         }
         Update: {
+          archived?: boolean
+          browse_category?: string
           client_name?: string | null
           content?: string | null
           cover_image_url?: string | null
@@ -803,16 +879,69 @@ export type Database = {
           id?: string
           image_alt?: string | null
           name?: string
+          partnership_id?: string | null
           project_kind?: string
           project_type?: string | null
+          project_year?: number | null
+          publication_permission?: boolean
           published?: boolean
+          relationship_type?: string
           slug?: string
           sort_order?: number
           status?: string | null
           summary?: string | null
           updated_at?: string
+          work_delivered?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "projects_partnership_id_fkey"
+            columns: ["partnership_id"]
+            isOneToOne: false
+            referencedRelation: "partnerships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      publication_evidence: {
+        Row: {
+          file_url: string | null
+          id: string
+          notes: string
+          partnership_id: string | null
+          project_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          file_url?: string | null
+          id?: string
+          notes?: string
+          partnership_id?: string | null
+          project_id?: string | null
+        }
+        Update: {
+          file_url?: string | null
+          id?: string
+          notes?: string
+          partnership_id?: string | null
+          project_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "publication_evidence_partnership_id_fkey"
+            columns: ["partnership_id"]
+            isOneToOne: false
+            referencedRelation: "partnerships"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "publication_evidence_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_content: {
         Row: {

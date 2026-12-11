@@ -8,3 +8,5 @@
 - Share motion preferences through useReducedMotion and isolate visual effects in reusable visual components; this keeps reduced-motion changes consistent and pointer effects out of business logic.
 - Use Lovable-managed email and its scaffolded auth handler; do not create email queues or cron infrastructure because this project's sending is platform-managed.
 - Share session and role reads through AuthProvider, refreshing roles once per navigation or token change; this deduplicates consumers without weakening server-side permission checks or extending role freshness.
+- Keep ordered project media and staff-private publication evidence separate; enforce relationship verification in a database trigger and sign media only for eligible published content or active staff, so artwork cannot create unsupported relationship claims.
+- Use lazy Motion features only for coordinated browsing and viewer transitions, retaining shared CSS and reduced-motion helpers for ambient effects to avoid competing animation engines.

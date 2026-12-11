@@ -64,6 +64,13 @@
       "when": 1796737795345,
       "tag": "0008_restrict_site_content_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796962222763,
+      "tag": "0009_project_showcase_relationship_verification",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,10 @@
+import { describe, expect, it } from "vitest";
+import { canShowProject, isConfirmedRelationship, matchesShowcaseCategory, RELATIONSHIP_TYPES } from "@/lib/showcase";
+const approved = { status: "published", publication_permission: true, verified: true, relationship_type: "Strategic Partnership" };
+describe("project and relationship publication", () => {
+  it("requires administrator verification for confirmed relationships", () => { expect(isConfirmedRelationship({ ...approved, verified: false })).toBe(false); expect(isConfirmedRelationship(approved)).toBe(true); });
+  it("requires independent publication permission", () => { expect(isConfirmedRelationship({ ...approved, publication_permission: false })).toBe(false); expect(canShowProject({ published: true, publication_permission: false })).toBe(false); expect(canShowProject({ published: true, publication_permission: true })).toBe(true); });
+  it("allows only Strategic Partnership and Institutional Collaboration in confirmed relationships", () => { for (const relationship_type of RELATIONSHIP_TYPES) expect(isConfirmedRelationship({ ...approved, relationship_type })).toBe(["Strategic Partnership", "Institutional Collaboration"].includes(relationship_type)); });
+  it("does not expose drafts", () => { expect(isConfirmedRelationship({ ...approved, status: "draft" })).toBe(false); expect(canShowProject({ published: false, publication_permission: true })).toBe(false); });
+  it("curates highlights without duplicating project categories", () => { expect(matchesShowcaseCategory({ browse_category: "Brand & Commercial Projects", featured: true }, "Selected Project Highlights")).toBe(true); expect(matchesShowcaseCategory({ browse_category: "Selected Project Highlights", featured: false }, "Selected Project Highlights")).toBe(false); });
+});

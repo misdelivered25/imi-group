@@ -11,26 +11,30 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
     const { path } = await req.json();
-    if (typeof path !== "string" || !/^(projects|partnerships|insights)\/[a-zA-Z0-9-]+\.(jpg|jpeg|png|webp|avif)$/.test(path)) {
+    if (typeof path !== "string" || !/^(projects|partnerships|insights|evidence)\/[a-zA-Z0-9-]+\.(jpg|jpeg|png|webp|avif|mp4|webm)$/.test(path)) {
       return json({ error: "Invalid image path" }, 400);
     }
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!url || !key) throw new Error("Storage service unavailable");
+    const admin = createClient(url, key);
     let allowed = false;
     const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     if (token) {
       const { data: { user } } = await admin.auth.getUser(token);
       if (user) {
-        const { data: roles } = await admin.from("user_roles").select("role").eq("user_id", user.id);
-        allowed = (roles ?? []).some((row) => ["admin", "editor", "super_admin"].includes(row.role));
+        const roles = await Promise.all([admin.rpc("has_role", { _user_id: user.id, _role: "admin" }), admin.rpc("has_role", { _user_id: user.id, _role: "editor" })]);
+        allowed = roles.some((result) => result.data === true);
       }
     }
-    if (!allowed) {
-      const [project, partnership, article] = await Promise.all([
-        admin.from("projects").select("id").eq("cover_image_url", path).eq("published", true).maybeSingle(),
-        admin.from("partnerships").select("id").or(`logo_url.eq.${path},image_url.eq.${path}`).eq("status", "published").maybeSingle(),
+    if (!allowed && !path.startsWith("evidence/")) {
+      const [project, partnership, article, media] = await Promise.all([
+        admin.from("projects").select("id").eq("cover_image_url", path).eq("published", true).eq("publication_permission", true).limit(1).maybeSingle(),
+        admin.from("partnerships").select("id").or(`logo_url.eq.${path},image_url.eq.${path}`).eq("status", "published").eq("publication_permission", true).limit(1).maybeSingle(),
         admin.from("insights_articles").select("id").eq("featured_image_url", path).eq("status", "published").not("published_at", "is", null).lte("published_at", new Date().toISOString()).maybeSingle(),
+        admin.from("project_media").select("id,projects!inner(published,publication_permission)").eq("file_url", path).eq("publication_permission", true).eq("projects.published", true).eq("projects.publication_permission", true).limit(1).maybeSingle(),
       ]);
-      allowed = Boolean(project.data || partnership.data || article.data);
+      allowed = Boolean(project.data || partnership.data || article.data || media.data);
     }
     if (!allowed) return json({ error: "Image is not published" }, 403);
     const { data, error } = await admin.storage.from("portfolio-media").createSignedUrl(path, 300);

@@ -31,3 +31,5 @@
 - [x] Prepare the additive architecture, nine-project classification, case-study design, administration, motion system, and implementation plan.
 - [ ] Implement the reviewed extension — waiting for plan approval.
 - [ ] Match and publish the nine project artworks — eight files reviewed: Velvet & Bloom and BioInsight.AI matched, CUT CEOs recruitment provisionally matched; six reference sets still missing, plus publication permission and factual metadata. Three additional artwork sets remain separate pending context.
+
+- [ ] Review the next ten supplied artworks and incorporate matching images into private project drafts; keep receiving later batches.
