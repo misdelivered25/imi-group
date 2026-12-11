@@ -104,11 +104,18 @@ Preserve hierarchy without overcrowding:
 8. Contact feedback preserving actual enquiry status and current email limitations.
 
 ## 9. Required metadata and assets
-The available uploads include older CUT CEOs dinner/store, Velvet & Bloom graduation, birthday, album-launch and IMI promotional artwork. They **do not match the nine new references**. Do not substitute unrelated posters; the new Velvet & Bloom composition also needs its matching file.
+**Artwork received for review:** eight files, grouped into six artwork sets. Three sets can be mapped to the requested references, subject to final title and publication-permission checks:
+- **CUT CEOs recruitment:** “Don't Let the Enemy Know Your Next Move” / “Join the CUT CEOs Club” campaign (`20260626_044540_0000.png`). Candidate for reference 03; the artwork does not explicitly identify it as a freshmen campaign.
+- **Velvet & Bloom:** “Look Like the Leader You Are” luxury virtual photo studio promotion (`077_287_6959_20260707_031857_0000.png`), matching reference 05.
+- **BioInsight.AI:** three identity variations—white-background logo, medical-image composition and black-background logo (`bio_insight.ai_20251203_233618_0003.png`, `_0001.png`, `_0002.png`), matching reference 08. Treat these as one project with three images, not three projects; artwork does not prove a functioning diagnostic platform.
+
+**Additional supplied artwork:** CUT CEOs campus store “Now Open” at Hostel A; Zimbabwe Youth & Varsity CEOs / Ambassador Uebert Angel birthday graphic; and “Minister of Properties and Maintenance” identity artwork. Keep these separate from the nine references pending approved titles and context. Do not infer project dates from filenames or convert organisation/sponsor marks into partner claims.
+
+**Still missing:** ZIMNA UK gala, CUT CEOs graduates conference, Methodist Society outreach, Teddy Co, ARSSA COLL and Hult Prize artwork. The user will add the rest; no unrelated substitutions.
 
 Needed per project: original artwork(s), approved title/organisation spelling, publication permission, captions/alt text, known year/date, delivered work and optional external link/video. Formal relationships additionally need verified classification, approved scope/evidence and optional logo.
 
-Unknown facts may remain empty. Matching assets and publication permission block public artwork release, not draft preparation or motion work after approval. Upload request is open for the nine files.
+Unknown facts may remain empty. Matching assets and publication permission block public artwork release, not draft preparation or motion work after approval. Received files are reviewed only, not published or added to the website. Remaining uploads can follow without delaying review of this plan.
 
 ## 10. Implementation sequence
 1. Review this plan; map exact assets while preserving records.

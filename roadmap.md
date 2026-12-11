@@ -30,4 +30,4 @@
 ## Partnerships, project showcase, and advanced motion extension
 - [x] Prepare the additive architecture, nine-project classification, case-study design, administration, motion system, and implementation plan.
 - [ ] Implement the reviewed extension — waiting for plan approval.
-- [ ] Match and publish the nine project artworks — waiting for matching uploads, publication permission, and missing factual metadata.
+- [ ] Match and publish the nine project artworks — eight files reviewed: Velvet & Bloom and BioInsight.AI matched, CUT CEOs recruitment provisionally matched; six reference sets still missing, plus publication permission and factual metadata. Three additional artwork sets remain separate pending context.
