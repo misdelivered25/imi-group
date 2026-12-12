@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Camera, Cpu, ExternalLink, MessageCircle, Palette } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -10,6 +11,7 @@ import CorporateHeroVisual from "@/components/visual/CorporateHeroVisual";
 import ContentImage from "@/components/content/ContentImage";
 import ProjectCard from "@/components/content/ProjectCard";
 import { divisionProfiles, PIXIESET_PORTFOLIO } from "@/data/divisions";
+import { isConfirmedRelationship } from "@/lib/showcase";
 import { formatPublishedDate } from "@/lib/content";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { services } from "@/data/site";
@@ -19,11 +21,12 @@ const divisionIcons = { technologies: Cpu, media: Camera, design: Palette };
 const capabilities = divisionProfiles.flatMap((division) => division.services.slice(0, 4));
 
 export default function Home() {
+  const [motionPaused, setMotionPaused] = useState(false);
   const { content: hero } = useSiteContent("homepage", { headline: "Engineering Ideas. Creating Impact.", description: "IMI Group brings technology, creative media and graphic design together to help organisations build, communicate and grow." });
   const { data: featuredProjects = [] } = useQuery({
     queryKey: ["home-featured-projects"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("projects").select("*").eq("published", true).eq("featured", true).order("sort_order").limit(6);
+      const { data, error } = await supabase.from("projects").select("*").eq("published", true).eq("publication_permission", true).eq("featured", true).order("sort_order").limit(6);
       if (error) throw error;
       return data;
     },
@@ -31,7 +34,7 @@ export default function Home() {
   const { data: partners = [] } = useQuery({
     queryKey: ["home-partners"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("partnerships").select("*").eq("status", "published").eq("featured", true).order("sort_order").limit(4);
+      const { data, error } = await supabase.from("partnerships").select("*").eq("status", "published").eq("publication_permission", true).eq("verified", true).in("relationship_type", ["Strategic Partnership", "Institutional Collaboration"]).eq("featured", true).order("sort_order").limit(4);
       if (error) throw error;
       return data;
     },
@@ -48,8 +51,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="corporate-hero">
-        <CorporateHeroVisual />
+      <section className="corporate-hero" data-motion-paused={motionPaused}>
+        <CorporateHeroVisual paused={motionPaused} />
+        <button type="button" className="ambient-motion-control" aria-pressed={motionPaused} onClick={() => setMotionPaused(!motionPaused)}>{motionPaused ? "Resume ambient motion" : "Pause ambient motion"}</button>
         <div className="container relative mx-auto px-4 py-16 md:py-24">
           <div className="max-w-3xl">
             <div className="editorial-kicker hero-enter hero-enter-1">Zimbabwe · Founder-led · Three divisions</div>
@@ -62,7 +66,7 @@ export default function Home() {
               <CTALink to="/portfolio" variant="outline" size="lg" iconRight={<ArrowUpRight className="h-4 w-4" />}>View Our Portfolio</CTALink>
             </div>
             <div className="hero-enter hero-enter-5 mt-12 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-border bg-border">
-              {[{ end: 3, suffix: "", label: "Divisions" }, { end: 4, suffix: "", label: "Verified partners" }, { end: services.length, suffix: "+", label: "Service areas" }].map((stat) => (
+              {[{ end: 3, suffix: "", label: "Divisions" }, { end: partners.filter(isConfirmedRelationship).length, suffix: "", label: "Confirmed relationships" }, { end: services.length, suffix: "+", label: "Service areas" }].map((stat) => (
                 <div key={stat.label} className="hero-stat bg-background/90 px-4 py-5 backdrop-blur-sm">
                   <div className="font-display text-2xl text-gold md:text-3xl"><CountUp end={stat.end} suffix={stat.suffix} /></div>
                   <div className="mt-2 text-[9px] uppercase tracking-[0.18em] text-muted-foreground md:text-[10px]">{stat.label}</div>
@@ -73,7 +77,7 @@ export default function Home() {
         </div>
       </section>
       <div className="technical-rule" />
-      <div className="capability-rail" aria-label="IMI Group service capabilities">
+      <div data-motion-paused={motionPaused} className="capability-rail" aria-label="IMI Group service capabilities">
         <div className="capability-label">Capabilities</div>
         <div className="imi-marquee">
           <div className="imi-marquee-track">
@@ -135,13 +139,14 @@ export default function Home() {
 
       <section className="border-y border-border bg-card/30 py-16">
         <div className="container mx-auto px-4">
-          <ScrollReveal><div className="editorial-kicker">Verified partnerships</div></ScrollReveal>
+          <ScrollReveal><div className="editorial-kicker">Confirmed relationships</div></ScrollReveal>
           <div className="mt-8 grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
             <ScrollReveal variant="left"><h2 className="font-display text-3xl">Collaboration is part of how we build.</h2></ScrollReveal>
             <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-              {partners.map((partner, index) => <ScrollReveal key={partner.id} delayMs={index * 60} variant="fade"><Link to="/partnerships" className="partner-tile block h-full bg-background px-6 py-7 transition-smooth hover:bg-card"><span className="font-display text-lg">{partner.name}</span><span className="mt-2 block text-xs text-muted-foreground">Verified partner</span><ArrowUpRight className="mt-5 h-4 w-4 text-gold" /></Link></ScrollReveal>)}
+              {partners.map((partner, index) => <ScrollReveal key={partner.id} delayMs={index * 60} variant="fade"><Link to="/partnerships" className="partner-tile block h-full bg-background px-6 py-7 transition-smooth hover:bg-card"><span className="font-display text-lg">{partner.name}</span><span className="mt-2 block text-xs text-muted-foreground">{partner.relationship_type}</span><ArrowUpRight className="mt-5 h-4 w-4 text-gold" /></Link></ScrollReveal>)}
             </div>
           </div>
+          <Link to="/partnerships" className="mt-6 inline-flex items-center gap-2 text-sm text-gold">Explore relationships and project showcases <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

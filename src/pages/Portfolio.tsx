@@ -1,18 +1,23 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import ProjectCard from "@/components/content/ProjectCard";
 import ScrollReveal from "@/components/visual/ScrollReveal";
 import { Input } from "@/components/ui/input";
+import { useSearchParams } from "react-router-dom";
 import { PIXIESET_PORTFOLIO } from "@/data/divisions";
 
 export default function Portfolio() {
-  const [category, setCategory] = useState("All");
-  const [search, setSearch] = useState("");
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category") || "All";
+  const search = params.get("search") || "";
+  const setParam = (key: string, value: string) => setParams((previous) => { const next = new URLSearchParams(previous); if (!value || value === "All") next.delete(key); else next.set(key, value); return next; });
+  const setCategory = (value: string) => setParam("category", value);
+  const setSearch = (value: string) => setParam("search", value);
   const { data: projects = [], isPending, error } = useQuery({
     queryKey: ["public-portfolio"],
-    queryFn: async () => { const { data, error } = await supabase.from("projects").select("*").eq("published", true).order("sort_order").order("created_at", { ascending: false }); if (error) throw error; return data; },
+    queryFn: async () => { const { data, error } = await supabase.from("projects").select("*").eq("published", true).eq("publication_permission", true).order("sort_order").order("created_at", { ascending: false }); if (error) throw error; return data; },
   });
   const categories = useMemo(() => ["All", ...Array.from(new Set(projects.map((project) => project.project_type).filter(Boolean) as string[]))], [projects]);
   const filtered = useMemo(() => projects.filter((project) => (category === "All" || project.project_type === category) && `${project.name} ${project.summary || ""} ${project.division || ""}`.toLowerCase().includes(search.toLowerCase())), [projects, category, search]);

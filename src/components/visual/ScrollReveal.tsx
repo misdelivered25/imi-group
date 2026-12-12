@@ -48,7 +48,7 @@ export default function ScrollReveal({
       ref={ref}
       className={cn("imi-reveal", visible && "imi-reveal-visible", className)}
       data-variant={variant}
-      style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
+      style={{ ["--reveal-delay" as string]: `${Math.min(delayMs, 240)}ms` }}
     >
       {children}
     </div>

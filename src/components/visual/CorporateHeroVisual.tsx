@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import moonAsset from "@/assets/imi-corporate-moon.webp.asset.json";
 import useReducedMotion from "@/hooks/useReducedMotion";
 
@@ -7,14 +7,26 @@ const particles = [
   [66, 24, 7, -2], [74, 88, 9, -4], [82, 16, 6, -1], [90, 62, 8, -3], [94, 30, 7, -5], [12, 48, 8, -2],
 ];
 
-export default function CorporateHeroVisual() {
+export default function CorporateHeroVisual({ paused = false }: { paused?: boolean }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const [inactive, setInactive] = useState(false);
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    let inView = true;
+    const update = () => setInactive(document.hidden || !inView);
+    const observer = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }) : null;
+    observer?.observe(scene);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => { observer?.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, []);
 
   useEffect(() => {
     const scene = sceneRef.current;
     const hero = scene?.closest("section");
-    if (!scene || !hero || reducedMotion) {
+    if (!scene || !hero || reducedMotion || paused || inactive || !window.matchMedia("(pointer: fine)").matches) {
       scene?.style.setProperty("--hero-x", "0px");
       scene?.style.setProperty("--hero-y", "0px");
       scene?.style.setProperty("--hero-scroll", "0px");
@@ -58,10 +70,10 @@ export default function CorporateHeroVisual() {
       window.removeEventListener("scroll", requestRender);
       cancelAnimationFrame(frame);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, paused, inactive]);
 
   return (
-    <div ref={sceneRef} className="hero-scene" aria-hidden="true">
+    <div ref={sceneRef} className="hero-scene" aria-hidden="true" data-motion-paused={paused || inactive || reducedMotion}>
       <div className="hero-aurora" />
       <div className="hero-grid" />
       <div className="planet-motion">

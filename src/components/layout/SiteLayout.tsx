@@ -16,7 +16,7 @@ const seoMap: Record<string, { title: string; description: string }> = {
   "/divisions/media": { title: "IMI Media | Photography & Digital Marketing Zimbabwe", description: "Photography, videography, social media management, content creation and digital campaigns from IMI Media." },
   "/divisions/design": { title: "IMI Design | Graphic & Logo Design Zimbabwe", description: "Graphic design, logo design, brand identity, rebranding and print-ready artwork from IMI Design in Zimbabwe." },
   "/portfolio": { title: "Portfolio | IMI Group Zimbabwe", description: "Explore verified IMI Group graphic design, digital campaign, website, technology and media work, with concepts clearly labelled." },
-  "/partnerships": { title: "Our Partnerships | IMI Group Zimbabwe", description: "Explore IMI Group’s verified partnerships and strategic collaborations, or start a partnership enquiry." },
+  "/partnerships": { title: "Partnerships & Collaborations | IMI Group Zimbabwe", description: "Explore IMI Group’s approved project showcases, creative engagements and administrator-verified relationships, or send a partnership enquiry." },
   "/insights": { title: "IMI Insights | Technology, Business, Media & Design", description: "Business knowledge, technology developments, creative thinking and company updates from IMI Group Zimbabwe." },
   "/contact": { title: "Contact IMI Group | Business Enquiries Zimbabwe", description: "Contact IMI Group about technology, media, graphic design, partnerships or general business enquiries." },
   "/pricing": { title: "Services & Pricing | IMI Group Zimbabwe", description: "Explore IMI Group service packages and use the AI project advisor to find a tailored combination of services." },
