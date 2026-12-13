@@ -71,6 +71,13 @@
       "when": 1796962222763,
       "tag": "0009_project_showcase_relationship_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797134769921,
+      "tag": "0010_artwork_organisation_groups",
+      "breakpoints": true
     }
   ]
 }

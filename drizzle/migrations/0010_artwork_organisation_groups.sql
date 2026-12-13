@@ -1,0 +1,1 @@
+ALTER TABLE public.projects ADD COLUMN artwork_group text NOT NULL DEFAULT ''; CREATE INDEX projects_artwork_group_idx ON public.projects(artwork_group);

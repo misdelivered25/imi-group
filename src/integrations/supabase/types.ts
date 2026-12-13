@@ -807,6 +807,7 @@ export type Database = {
       projects: {
         Row: {
           archived: boolean
+          artwork_group: string
           browse_category: string
           client_name: string | null
           content: string | null
@@ -837,6 +838,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           archived?: boolean
+          artwork_group?: string
           browse_category?: string
           client_name?: string | null
           content?: string | null
@@ -866,6 +868,7 @@ export type Database = {
         }
         Update: {
           archived?: boolean
+          artwork_group?: string
           browse_category?: string
           client_name?: string | null
           content?: string | null
